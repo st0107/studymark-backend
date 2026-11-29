@@ -11,8 +11,12 @@
 	<groupId>com.studymark</groupId>
 	<artifactId>studymark-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>StudyMark Backend</name>
+	
+	<description>
+	    A secure PDF study and annotation platform
+	    built using Java and Spring Boot.
+	</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -81,6 +85,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
 			<scope>test</scope>
+		</dependency>
+		<!-- Application health and monitoring -->
+		<dependency>
+		    <groupId>org.springframework.boot</groupId>
+		    <artifactId>spring-boot-starter-actuator</artifactId>
 		</dependency>
 	</dependencies>
 
