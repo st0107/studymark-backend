@@ -1,0 +1,119 @@
+
+# ==========================================
+# Spring Boot & Maven
+# ==========================================
+HELP.md
+target/
+*.class
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# ==========================================
+# StudyMark - Local PDF Storage
+# ==========================================
+/uploads/
+/storage/
+/documents/
+/temp/
+/tmp/
+
+# ==========================================
+# Database & Backups
+# ==========================================
+/backups/
+/data/
+*.dump
+*.sql.dump
+*.bak
+
+# ==========================================
+# Logs & JVM Diagnostics
+# ==========================================
+logs/
+*.log
+*.log.*
+*.hprof
+hs_err_pid*
+replay_pid*
+
+# ==========================================
+# Eclipse & Spring Tool Suite
+# ==========================================
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+
+# ==========================================
+# IntelliJ IDEA
+# ==========================================
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# ==========================================
+# NetBeans
+# ==========================================
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ==========================================
+# VS Code
+# ==========================================
+.vscode/
+
+# ==========================================
+# Operating System
+# ==========================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# Local Docker Configuration
+# ==========================================
+compose.override.yml
+compose.override.yaml
+docker-compose.override.yml
+docker-compose.override.yaml
+
+# ==========================================
+# Test & Coverage Reports
+# ==========================================
+/coverage/
+/reports/
+
+.env
+.env.*
+!.env.example
