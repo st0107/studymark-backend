@@ -22,6 +22,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 
 import com.studymark.auth.dto.LoginRequest;
+import com.studymark.user.dto.UpdateProfileRequest;
 
 @Service
 public class AuthService {
@@ -155,6 +156,32 @@ public class AuthService {
 	        "INVALID_CREDENTIALS",
 	        "Invalid email or password"
 	    );
+	}
+
+	
+
+	@Transactional
+	public UserResponse updateProfile(
+	        String email,
+	        UpdateProfileRequest request) {
+	
+	    User user = userRepository.findByEmail(email)
+	            .orElseThrow(() -> new ApiException(
+	                HttpStatus.UNAUTHORIZED,
+	                "UNAUTHORIZED",
+	                "Authentication required"
+	            ));
+	
+	    String displayName = request.displayName().trim();
+	
+	    if (!displayName.equals(user.getDisplayName())) {
+	
+	        user.updateDisplayName(displayName);
+	
+	        userRepository.flush();
+	    }
+	
+	    return UserResponse.from(user);
 	}
 
 }

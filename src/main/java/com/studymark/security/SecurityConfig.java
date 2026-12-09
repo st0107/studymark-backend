@@ -22,6 +22,12 @@ import org.springframework.security.web.csrf.CsrfAuthenticationStrategy;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository;
 
+import org.springframework.security.web.authentication.logout.LogoutHandler;
+import org.springframework.security.web.authentication.logout.CompositeLogoutHandler;
+import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
+import org.springframework.security.web.authentication.logout.CookieClearingLogoutHandler;
+import org.springframework.security.web.csrf.CsrfLogoutHandler;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -146,4 +152,29 @@ public class SecurityConfig {
 
         return http.build();
     }
+    
+
+	@Bean
+	public LogoutHandler logoutHandler(
+	        SecurityContextRepository securityContextRepository,
+	        CsrfTokenRepository csrfTokenRepository) {
+	
+	    SecurityContextLogoutHandler securityLogoutHandler =
+	            new SecurityContextLogoutHandler();
+	
+	    securityLogoutHandler.setInvalidateHttpSession(true);
+	
+	    securityLogoutHandler.setClearAuthentication(true);
+	
+	    securityLogoutHandler.setSecurityContextRepository(
+	        securityContextRepository
+	    );
+	
+	    return new CompositeLogoutHandler(
+	        new CsrfLogoutHandler(csrfTokenRepository),
+	        securityLogoutHandler,
+	        new CookieClearingLogoutHandler("JSESSIONID")
+	    );
+	}
+
 }
